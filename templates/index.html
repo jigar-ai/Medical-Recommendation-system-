@@ -1,0 +1,1008 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HealthCare AI – Predict & Care</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --primary: #606bab;
+        --primary-soft: #eef2ff;
+        --accent: #f4eced;
+        --bg-soft: #f5f7ff;
+        --text-dark: #a6b1bc;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        background: #ffffff;
+        color: var(--text-dark);
+      }
+
+      /* NAVBAR */
+      .navbar {
+        padding: 0.9rem 1rem;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--primary) !important;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: #475569 !important;
+      }
+
+      .nav-link.active,
+      .nav-link:hover {
+        color: var(--primary) !important;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 8px;
+        border: 2px solid var(--primary);
+      }
+
+      /* HERO SECTION */
+      .hero-section {
+        padding: 4rem 0 2rem 0;
+        background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 45%, #eff3ff 100%);
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e0ebff;
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .hero-title {
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-top: 1rem;
+      }
+
+      .hero-title span {
+        color: var(--primary);
+      }
+
+      .hero-desc {
+        color: #6b7280;
+        margin-top: 1rem;
+        max-width: 420px;
+      }
+
+      .hero-btn-main {
+        padding: 0.85rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 600;
+        box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35);
+      }
+
+      .hero-btn-ghost {
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+
+      .hero-doctor-card {
+        position: relative;
+        background: white;
+        border-radius: 40px;
+        padding: 2.2rem 2.2rem 1.4rem;
+        box-shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+        overflow: hidden;
+      }
+
+      .hero-circle-bg {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 20%, #ffffff, #e0e7ff);
+        right: -40px;
+        top: -80px;
+        z-index: -1;
+      }
+
+      .hero-doc-img {
+        width: 260px;
+        max-width: 100%;
+      }
+
+      .floating-tag {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        background: white;
+        padding: 10px 14px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        font-size: 0.85rem;
+      }
+
+      .floating-tag span {
+        font-weight: 700;
+      }
+
+      /* SEARCH BAR SECTION */
+      .search-strip {
+        margin-top: -40px;
+        background: white;
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
+        border-radius: 20px;
+        padding: 1rem 1.4rem;
+      }
+
+      .search-strip select,
+      .search-strip input {
+        font-size: 0.9rem;
+      }
+
+      .search-strip .btn {
+        border-radius: 999px;
+        font-weight: 600;
+      }
+
+      /* SYMPTOM PREDICTOR */
+      .symptom-section {
+        padding: 4rem 0 1rem;
+      }
+
+      .section-badge {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .section-title {
+        font-weight: 700;
+        font-size: 1.9rem;
+      }
+
+      .symptom-card {
+        background: #f8f6f6;
+        color: rgb(14, 13, 13);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 20px 45px rgb(252, 252, 253);
+      }
+
+      #transcription {
+        background: rgba(15, 23, 42, 0.6);
+        border-radius: 16px;
+        padding: 0.75rem 1rem;
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      /* SPECIALISTS */
+      .soft-bg {
+        background: var(--bg-soft);
+      }
+
+      .doctor-card {
+        background: white;
+        border-radius: 18px;
+        padding: 1rem;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .doctor-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      }
+
+      .doctor-card img {
+        width: 80px;
+        height: 80px;
+        border-radius: 999px;
+        object-fit: cover;
+        margin-bottom: 0.75rem;
+      }
+
+      .doctor-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .doctor-role {
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+
+      /* TESTIMONIALS */
+      .testimonial-card {
+        background: white;
+        border-radius: 18px;
+        padding: 1.2rem 1.4rem;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        font-size: 0.9rem;
+      }
+
+      /* FAQ */
+      .faq-section {
+        padding: 3rem 0;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 1.5rem 0;
+        background: #0f172a;
+        color: #cbd5f5;
+      }
+
+      footer a {
+        color: #e5e7eb;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: white;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 991px) {
+        .hero-title {
+          font-size: 2.1rem;
+        }
+        .hero-section {
+          padding-top: 3rem;
+        }
+        .search-strip {
+          margin-top: 1rem;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .search-strip {
+          padding: 1rem;
+        }
+        .hero-doctor-card {
+          padding: 1.5rem;
+        }
+        .hero-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="{% static 'eal.png' %}"
+            class="brand-logo"
+            alt="logo"
+          />
+          HealthCare<span class="text-dark">AI</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/developer">Developer</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/blog">Blog</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-flex gap-2 mt-3 mt-lg-0">
+            <a href="tel:+91977320XXXXX" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-telephone"></i> Call: 97732-0XXXX
+            </a>
+            <button class="btn btn-primary btn-sm">
+              <i class="bi bi-person-circle"></i> Login / Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <!-- Left text -->
+          <div class="col-lg-6">
+            <div class="hero-badge">
+              <i class="bi bi-heart-pulse-fill"></i>
+              AI Powered Health Prediction
+            </div>
+            <h1 class="hero-title">
+              THE FIRST WEALTH <br />
+              IS <span>HEALTH.</span>
+            </h1>
+            <p class="hero-desc">
+              Enter your symptoms and let our AI engine analyze them to suggest a
+              possible disease, precautions, workouts & diet tips. This is for
+              learning & awareness – not a replacement for doctors.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#predict" class="btn btn-primary hero-btn-main">
+                <i class="bi bi-activity"></i> Predict My Health
+              </a>
+              <a href="/about" class="btn btn-outline-primary hero-btn-ghost">
+                Learn More
+              </a>
+            </div>
+          </div>
+
+          <!-- Right doctor card -->
+          <div class="col-lg-6">
+            <div class="hero-doctor-card text-center">
+              <div class="hero-circle-bg"></div>
+              <img
+                src="{% static 'doctor-main.png' %}"
+                alt="Doctor"
+                class="hero-doc-img"
+              />
+              <h5 class="mt-3 mb-0">Dr.AI Assistant</h5>
+              <p class="text-muted mb-1" style="font-size: 0.9rem">
+                Data-Driven Health Insights
+              </p>
+              <div class="d-flex justify-content-center gap-4 mt-2">
+                <div>
+                  <div class="fw-bold">95%+</div>
+                  <small class="text-muted">Model Accuracy*</small>
+                </div>
+                <div>
+                  <div class="fw-bold">1000+</div>
+                  <small class="text-muted">Diseases Covered</small>
+                </div>
+              </div>
+              <div class="floating-tag">
+                <span>Most Popular</span> <br />
+                Symptom Checker
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH STRIP SECTION (dummy filters, optional) -->
+    <section class="container">
+      <div class="search-strip">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-3 col-6">
+            <select class="form-select">
+              <option>Speciality</option>
+              <option>Cardiology</option>
+              <option>Dermatology</option>
+              <option>General Physician</option>
+            </select>
+          </div>
+          <div class="col-md-3 col-6">
+            <select class="form-select">
+              <option>Type</option>
+              <option>Online</option>
+              <option>In-Person</option>
+            </select>
+          </div>
+          <div class="col-md-3 col-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Doctor name (UI only)"
+            />
+          </div>
+          <div class="col-md-2 col-6">
+            <select class="form-select">
+              <option>Visiting Fee</option>
+              <option>&lt; ₹500</option>
+              <option>₹500 – ₹1000</option>
+              <option>&gt; ₹1000</option>
+            </select>
+          </div>
+          <div class="col-md-1 col-12 d-grid">
+            <button class="btn btn-primary">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYMPTOM PREDICTOR (MAIN ML FORM) -->
+    <section class="symptom-section" id="predict">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <p class="section-badge">25+ Years Of Experience (Demo Text)</p>
+            <h2 class="section-title">We Ensure Smart Medical Insights</h2>
+            <p class="text-muted">
+              Type or speak your symptoms, and our ML model will predict the
+              possible disease and recommend precautions, medications, workouts,
+              and diet suggestions.
+            </p>
+            <ul class="text-muted">
+              <li>Built using Python, ML & healthcare datasets.</li>
+              <li>Trained models like Random Forest / SVM.</li>
+              <li>Interactive UI with speech recognition.</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="symptom-card">
+              <form action="/" method="post">
+                {% csrf_token %}
+                <label for="symptoms" class="form-label fw-semibold"
+                  >Enter Symptoms</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="symptoms"
+                  name="symptoms"
+                  placeholder="e.g. itching, headache, joint pain, fever..."
+                />
+
+                <button
+                  type="button"
+                  id="startSpeechRecognition"
+                  class="btn btn-light btn-sm mt-3"
+                >
+                  <i class="bi bi-mic-fill"></i> Speak Symptoms
+                </button>
+
+                <div id="transcription" class="mt-2"></div>
+
+                {% if message %}
+                <p class="mt-2 text-warning">{{ message }}</p>
+                {% endif %}
+
+                <button
+                  type="submit"
+                  class="btn btn-danger btn-lg mt-3 w-100"
+                  style="border-radius: 999px"
+                >
+                  Predict Disease
+                </button>
+              </form>
+              {% if predicted_disease %}
+
+<hr>
+
+<h2>Prediction Result</h2>
+
+<h4>Disease:</h4>
+<p>{{ predicted_disease }}</p>
+
+<h4>Description:</h4>
+<p>{{ description }}</p>
+
+<h4>Precautions:</h4>
+<ul>
+{% for p in precautions %}
+<li>{{ p }}</li>
+{% endfor %}
+</ul>
+
+<h4>Medicines:</h4>
+<ul>
+{% for m in medicines %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+
+<h4>Diet:</h4>
+<ul>
+{% for d in diet %}
+<li>{{ d }}</li>
+{% endfor %}
+</ul>
+
+<h4>Workout:</h4>
+<ul>
+{% for w in workout %}
+<li>{{ w }}</li>
+{% endfor %}
+</ul>
+
+{% endif %}
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALISTS SECTION -->
+    <section class="py-5 soft-bg">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+          <div>
+            <p class="section-badge mb-1">Our Doctors</p>
+            <h2 class="section-title mb-1">Meet Our Specialists</h2>
+            <p class="text-muted mb-0">
+              Group of experienced doctors & virtual AI expertise together for
+              better care.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Repeat cards or dynamically load later -->
+          <div class="col-6 col-md-3">
+            <div class="doctor-card">
+              <img
+                src="{% static 'vecteezy_ai-generated-a-smiling-doctor-with-glasses-and-a-white-lab_41408858.png' %}"
+                alt="Doctor"
+              />
+              <div class="doctor-name">Dr. A. Sharma</div>
+              <div class="doctor-role">Cardiologist</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="doctor-card">
+              <img
+                src="{% static 'doc2.png' %}"
+                alt="Doctor"
+              />
+              <div class="doctor-name">Dr. R. Mehta</div>
+              <div class="doctor-role">General Physician</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="doctor-card">
+              <img
+                src="{% static 'doc3.png' %}"
+                alt="Doctor"
+              />
+              <div class="doctor-name">Dr. S. Patel</div>
+              <div class="doctor-role">Neurologist</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="doctor-card">
+              <img
+                src="{% static 'doc4.png' %}"
+                alt="Doctor"
+              />
+              <div class="doctor-name">Dr. K. Joshi</div>
+              <div class="doctor-role">Dermatologist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS FROM AI (MODALS) -->
+    {% if predicted_disease %}
+    <section class="py-4">
+      <div class="container text-center">
+        <h2 class="section-title mb-3" style="font-size: 1.6rem">
+          AI Diagnosis Results
+        </h2>
+        <p class="text-muted mb-4">
+          Click the cards below to view details predicted by the ML model.
+        </p>
+
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#diseaseModal"
+            >
+              Disease
+            </button>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#descriptionModal"
+            >
+              Description
+            </button>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#precautionModal"
+            >
+              Precautions
+            </button>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#medicationsModal"
+            >
+              Medications
+            </button>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#workoutsModal"
+            >
+              Workouts
+            </button>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2 d-grid">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#dietsModal"
+            >
+              Diet Plans
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <div
+      class="modal fade"
+      id="diseaseModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Predicted Disease</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>{{ predicted_disease }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="descriptionModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Description</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>{{ dis_des }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="precautionModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Precautions</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul>
+              {% for i in my_precautions %}
+              <li>{{ i }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="medicationsModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Medications</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul>
+              {% for i in medications %}
+              <li>{{ i }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="workoutsModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Workouts</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul>
+              {% for i in workout %}
+              <li>{{ i }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="dietsModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Diet Plans</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul>
+              {% for i in my_diet %}
+              <li>{{ i }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- TESTIMONIALS + FAQ -->
+    <section class="faq-section soft-bg">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <p class="section-badge mb-1">Our Patients</p>
+            <h2 class="section-title mb-3">What People Say About Us</h2>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="testimonial-card">
+                  <p>
+                    “Simple UI and very useful for understanding how AI can help
+                    in healthcare.”
+                  </p>
+                  <small class="fw-semibold d-block mt-2"
+                    >– Anthony & Kelly</small
+                  >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="testimonial-card">
+                  <p>
+                    “I loved how the system shows precautions, workouts and
+                    diet in one place.”
+                  </p>
+                  <small class="fw-semibold d-block mt-2">– Gayle & Aditya</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="col-lg-6">
+            <p class="section-badge mb-1">Help Center</p>
+            <h2 class="section-title mb-3">Frequently Asked Questions</h2>
+
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q1">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c1"
+                  >
+                    Will this replace my real doctor?
+                  </button>
+                </h2>
+                <div
+                  id="c1"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    No. This project is for learning & early awareness only. For
+                    any serious issue, always consult a certified doctor.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q2">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c2"
+                  >
+                    Which technologies are used?
+                  </button>
+                </h2>
+                <div
+                  id="c2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    This app is built using Python, Flask, Machine Learning
+                    models (Random Forest / SVC etc.), HTML, CSS, Bootstrap and
+                    JS.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q3">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c3"
+                  >
+                    Can I add more diseases later?
+                  </button>
+                </h2>
+                <div
+                  id="c3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Yes. You can retrain the model with more data and update the
+                    CSV/PKL files behind the scenes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container d-flex flex-wrap justify-content-between">
+        <p class="mb-0">
+          © {{ 2025 }} HealthCareAI – Project by
+          <strong>Jigar Parmar</strong>
+        </p>
+        <div class="d-flex gap-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SPEECH RECOGNITION JS -->
+    <script>
+      const startSpeechRecognitionButton =
+        document.getElementById("startSpeechRecognition");
+      const transcriptionDiv = document.getElementById("transcription");
+
+      if (startSpeechRecognitionButton) {
+        startSpeechRecognitionButton.addEventListener("click", () => {
+          if (!("webkitSpeechRecognition" in window)) {
+            transcriptionDiv.textContent =
+              "Speech recognition not supported in this browser.";
+            return;
+          }
+          const recognition = new webkitSpeechRecognition();
+          recognition.lang = "en-US";
+          recognition.onresult = function (event) {
+            const result = event.results[0][0].transcript;
+            transcriptionDiv.textContent = result;
+            const symptomsInput = document.getElementById("symptoms");
+            if (symptomsInput) symptomsInput.value = result;
+          };
+          recognition.start();
+        });
+      }
+    </script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
