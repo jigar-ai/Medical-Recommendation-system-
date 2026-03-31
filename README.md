@@ -1,1 +1,1 @@
-# Medical-Recommendation-system-
+# Medical Recommendation system
